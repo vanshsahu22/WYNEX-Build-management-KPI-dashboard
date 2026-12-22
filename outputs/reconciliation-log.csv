@@ -1,0 +1,13 @@
+item,count,explanation
+Original raw rows,525,Starting rows in retail-sales-raw.csv
+Exact duplicate copies removed,25,Exact full-row duplicates; first copy retained
+Rows after exact deduplication,500,Original raw rows minus duplicate copies
+Invalid dates after deduplication,10,Strict YYYY-MM-DD parse failures
+Missing unit prices after deduplication,8,Null unit_price values
+Non-positive quantities after deduplication,0,Constraint check: quantity <= 0
+Overlap: invalid date and missing price,1,Counted once in quarantined union
+Quarantined rows,17,Total rows excluded before KPI calculation
+Valid cleaned rows,483,Eligible for dashboard KPIs and filters
+Valid returned transactions,39,Included in return rate; excluded from sales & cost
+Valid non-returned transactions,444,"Included in net sales, cost & gross profit"
+Reconciliation check,525,Must equal original raw rows (525)
